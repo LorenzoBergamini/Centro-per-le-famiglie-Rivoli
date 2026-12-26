@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="dialogo" viewBox="0 0 200 130">
+<path fill="#f46248" d="M66 89 32 110l6-28Q9 72 17 42 23 10 76 12t51 38q-3 40-61 39"/>
+<path fill="#fff5dd" d="M157 47q34 4 30 35-2 17-28 25l8 18-31-15q-48 5-49-33t70-30"/>
+<path d="M137 70c-11-17-33-1-13 15l13 10 16-14c14-15-9-26-16-11" fill="#ec644b"/>
+<path fill="none" stroke="#262f51" stroke-width="5" stroke-linecap="round" d="M47 44v4m36-4v4M53 59q14 15 24 0m69-29 6-16m6 22 17-7"/>
+</symbol>
+<symbol id="cammino" viewBox="0 0 200 130">
+<circle cx="65" cy="50" r="36" fill="#ffb734"/><path fill="#6fb699" d="M8 104Q52 53 130 100t57 4Z"/>
+<path fill="#206b64" d="M130 112q-38-11-21-66t33 1q14 57-12 65M163 110q-29-12-10-49t22 8q5 38-12 41"/>
+<path d="M118 117Q59 99 97 91L73 83q45 8 35 13t26 21" fill="#fff1b1"/>
+<path d="M41 76h52q-9 24-27 21T41 76m0-4q1-27 25-27v27Z" fill="#f86550"/><path d="M88 79 97 61h9m-48 43h21" stroke="#283552" fill="none" stroke-width="5" stroke-linecap="round"/>
+<g fill="#283552"><circle cx="53" cy="105" r="8"/><circle cx="85" cy="105" r="8"/></g>
+</symbol>
+<symbol id="libri" viewBox="0 0 200 130">
+<g transform="rotate(-8 100 65)">
+<path d="M18 45h164v67H18Z" fill="#3e589f"/>
+<path d="M100 112Q68 89 23 99V34q54-5 77 17 30-20 76-16v64q-45-8-76 13" fill="#fffaf0"/>
+<path d="M100 51v58" stroke="#dfa862" stroke-width="3"/>
+<path d="M40 51q18-3 41 6M40 64q18-3 41 6M40 77q18-3 30 4m49-20q21-8 39-8m-39 21 24-6" fill="none" stroke="#bbb5db" stroke-width="5" stroke-linecap="round"/>
+</g>
+<path d="m124 78 39-68 14 8-40 69-17 11Z" fill="#ffb631"/><path d="m124 78 13 9-17 11Z" fill="#31305b"/><path d="m163 10 4-6 14 8-4 6Z" fill="#ef614b"/>
+</symbol>
+<symbol id="scienza" viewBox="0 0 200 130">
+<path d="M68 20v40l-30 41q-8 16 11 16h78q16-2 7-16l-32-41V20Z" fill="#fffaf2"/>
+<path d="M65 76q14-9 40 0l23 32H45Z" fill="#12a095"/>
+<path d="M62 20h46" stroke="#ef6544" stroke-width="11" stroke-linecap="round"/>
+<g fill="#ed7452"><circle cx="85" cy="53" r="7"/><circle cx="153" cy="40" r="12"/><circle cx="131" cy="61" r="5"/></g>
+<circle cx="80" cy="93" r="7" fill="#ffdd6f"/>
+</symbol>
+<symbol id="arte" viewBox="0 0 200 130">
+<path d="M121 107q-33 31-73-1T44 30Q98-9 143 37t-31 34q-19 2 9 36" fill="#ffb837"/>
+<g fill="#ea6048"><circle cx="55" cy="52" r="13"/><circle cx="87" cy="34" r="10" fill="#fffaf2"/><circle cx="53" cy="86" r="12" fill="#397969"/><circle cx="86" cy="99" r="9" fill="#6554ab"/></g>
+<path d="m114 92 59-82q10-4 6 8l-50 85Z" fill="#243357"/><path d="M133 94q-31-15-34 25 31 8 34-25" fill="#f6654c"/>
+</symbol>
+<symbol id="cane" viewBox="0 0 200 130">
+<ellipse cx="100" cy="68" rx="56" ry="51" fill="#fcae42"/>
+<path d="M72 23Q21 3 19 70q24 21 53-47m55 2q50-22 55 45-30 19-55-45" fill="#99503d"/>
+<ellipse cx="100" cy="92" rx="27" ry="24" fill="#fff8de"/>
+<path d="M91 96h18q4 27-9 27T91 96" fill="#ef614e"/>
+<g fill="#302f4f"><circle cx="76" cy="61" r="6"/><circle cx="124" cy="61" r="6"/><path d="M87 81q0-9 13-9t13 9q-13 21-26 0"/></g>
+</symbol>
+<symbol id="cuore" viewBox="0 0 200 130">
+<path d="M101 40C75-8 9 30 50 75l50 45 52-45c42-46-27-82-51-35" fill="#ef654d"/>
+<path d="M76 58v5m49-5v5M91 75q10 10 19 0" fill="none" stroke="#34334d" stroke-width="5" stroke-linecap="round"/>
+</symbol>
+<symbol id="rete" viewBox="0 0 200 130">
+<g transform="rotate(-10 100 65)"><rect x="58" y="6" width="72" height="118" rx="14" fill="#263859"/><rect x="65" y="14" width="58" height="92" rx="8" fill="#fbf8de"/><circle cx="94" cy="115" r="4" fill="white"/></g>
+<path fill="#f76c4c" d="M158 22q34 0 24 35-9 21-44 15l-19 13 2-17q-28-43 37-46"/>
+<path d="m132 47 10 10 17-19" fill="none" stroke="white" stroke-width="7"/>
+</symbol>
+<symbol id="musica" viewBox="0 0 200 130">
+<path fill="#5249a0" d="M67 36 151 8v77a23 16-20 1 1-10-14V35L77 55v48a23 16-20 1 1-10-14Z"/>
+<path d="M48 54 29 44m28-3-7-21m114 38 14-14" stroke="#f76148" stroke-width="7" stroke-linecap="round"/>
+</symbol>
+<symbol id="soccorso" viewBox="0 0 200 130">
+<rect x="74" y="16" width="52" height="44" rx="12" fill="none" stroke="#2b3456" stroke-width="10"/>
+<rect x="27" y="36" width="146" height="82" rx="16" fill="#ef6049"/>
+<path d="M100 50v54M73 77h54" stroke="#fff9ef" stroke-width="18"/>
+</symbol>
+</svg>

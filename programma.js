@@ -1,0 +1,117 @@
+"use strict";
+// Guida per territorio, pagg. 1–3. Date in formato MMGG. Gennaio e febbraio
+// sono riferiti al 2027 come nella guida. Un calendario per ogni sede.
+const programma = (() => {
+  const centri = {
+    G: ["Grugliasco","Centro Famiglie · Via Fratel Prospero, 41"],
+    R: ["Rivoli","Centro Famiglie · Via Capra, 27"],
+    C: ["Collegno","Biblioteca Civica · Corso Francia, 275"],
+    O: ["Rosta","Biblioteca Civica Augusto Querro · Via Bastone, 34"],
+    V: ["Villarbasse","Casa delle Associazioni · Via S. Martino, 26"]
+  };
+  const biblio = "Biblioteca Pablo Neruda · Piazza G. Matteotti, 39";
+  const anno = "L’anno dell’ultimo incontro è indicativo, come riportato nella guida.";
+  function sede(id,ora,elenco,luogo,nota="") {
+    const [comune,standard] = centri[id];
+    const date = elenco ? elenco.split(" ").map(d =>
+      (d.slice(0,2)<"09"?"2027":"2026")+"-"+d.slice(0,2)+"-"+d.slice(2)) : [];
+    return {comune,ora,date,luogo:luogo||standard,nota};
+  }
+  function corso(id,titolo,eta,gruppo,tema,intro,testo,...sedi) {
+    return {id,titolo,eta,gruppo,tema,intro,testo,sedi};
+  }
+  return [
+    corso("consulenza","Consulenza BES / DSA","6–16 anni","Genitori","dialogo",
+      "Uno sportello per genitori e caregiver.",
+      "Uno spazio per confrontarsi sui bisogni educativi speciali (BES) e sui disturbi specifici dell’apprendimento (DSA) di bambini e ragazzi. Scegli il Centro Famiglie più comodo per te.",
+      sede("R","11:30–13:00","1029 1130 0204",null,anno),
+      sede("G","11:30–13:00","1019 1126 0125",null,anno)),
+    corso("cammino","Mamme in cammino","Gravidanza e maternità","Genitori","cammino",
+      "Passeggiate di gruppo nei primi mille giorni di vita.",
+      "Un appuntamento settimanale per donne in gravidanza e mamme con bambini in passeggino o in fascia. Il giorno e il punto di ritrovo cambiano a seconda del comune. La guida non indica pause, data finale o orario di rientro.",
+      sede("R","Dalle 10:30","","Centro Famiglie COS · Parco Turati, Via Capra, 27","Ogni martedì dal 22 settembre 2026."),
+      sede("G","Dalle 10:30","","","Ogni venerdì dal 25 settembre 2026."),
+      sede("C","Dalle 10:30","","Via Torino, 9 · Parcheggi di Corso Pastrengo","Ogni giovedì dal 24 settembre 2026.")),
+    corso("studio","Spazi studio BES / DSA","11–13 anni","Ragazzi","libri",
+      "Incontri mensili sul metodo di studio e l’autonomia.",
+      "Un percorso dedicato a ragazze e ragazzi con bisogni educativi speciali o disturbi specifici dell’apprendimento. Gli incontri si concentrano su come organizzare lo studio e sviluppare autonomia. Per date e indirizzi precisi contatta il Centro.",
+      sede("R","Orario da definire","","Progetto LABXTEEN","Incontri mensili. Date da confermare."),
+      sede("G","Orario da definire","","Centri Giovani di Grugliasco","Incontri mensili. Date da confermare.")),
+    corso("curiosi","Laboratori curiosi","3–11 anni","Bambini","scienza",
+      "Scienza, natura ed esperimenti al Parco Turati.",
+      "Ogni martedì i bambini esplorano la natura e si avvicinano alla scienza attraverso esperimenti e attività di laboratorio alla Casa dei Giovani.",
+      sede("R","15:30–19:30","1006 1013 1020 1027 1103 1110 1117 1124 1201 1208 1215 1222","La Casa dei Giovani · Parco Turati","L’incontro dell’8 dicembre è da verificare.")),
+    corso("creativita","Creatività, arte e parola","5–10 anni","Bambini","arte",
+      "Un laboratorio espressivo per bambini e genitori.",
+      "Cinque mercoledì per sperimentare insieme linguaggi diversi. Bambini e genitori condividono un tempo dedicato alla creatività attraverso l’arte e la parola.",
+      sede("G","18:00–19:30","1021 1104 1118 1202 1216")),
+    corso("pet","Pet therapy LUCKYLEO®","0–8 anni","Bambini","cane",
+      "Letture, giochi e percorsi sensoriali in biblioteca.",
+      "Un’esperienza di pet therapy che unisce storie, gioco e scoperta attraverso i sensi. Ogni biblioteca ospita un singolo appuntamento del progetto LUCKYLEO®.",
+      sede("C","10:30–11:00","1003"),sede("O","17:00–18:00","1019"),sede("G","17:00–18:00","1130",biblio)),
+    corso("parliamo","Parliamo di noi","7–13 anni","Genitori","dialogo",
+      "Uno spazio per genitori di ragazze e ragazzi autistici.",
+      "Quattro incontri dedicati alle esperienze dei genitori. Un’occasione per parlare di sé e condividere il proprio vissuto con chi accompagna figli autistici tra i 7 e i 13 anni.",
+      sede("G","11:00–13:00","0924 1022 1119 1217")),
+    corso("aperitalk","Aperitalk","7–13 anni","Genitori","cuore",
+      "Confronto tra adulti e attività dedicate ai figli.",
+      "Un venerdì al mese al Parco Culturale Le Serre. Mentre gli adulti si confrontano, i figli tra i 7 e i 13 anni partecipano alle attività pensate per loro.",
+      sede("G","18:00–20:00","0925 1030 1120 1211","Parco Culturale Le Serre")),
+    corso("eccoci","Spazio Mamme ECCOCI","3–6 anni","Bambini","libri",
+      "Pomeriggi di letture, laboratori e giochi.",
+      "Sei mercoledì per le mamme e i loro bambini dai 3 ai 6 anni. Gli incontri al Centro Famiglie alternano storie da leggere insieme, attività di laboratorio e momenti di gioco.",
+      sede("G","16:30–18:00","1014 1028 1111 1125 1202 1209")),
+    corso("piccoli","Piccoli naviganti","0–6 anni","Genitori","rete",
+      "Il digitale nei primi sei anni di vita.",
+      "Un incontro in biblioteca dedicato al rapporto fra i più piccoli e il digitale. Durante l’appuntamento è prevista la presenza di un’educatrice per i bambini.",
+      sede("G","09:30–11:30","1114",biblio)),
+    corso("naviganti","Naviganti – Genitori e figli","10–14 anni","Ragazzi","rete",
+      "Tre laboratori su privacy e benessere digitale.",
+      "Genitori e figli esplorano insieme il mondo digitale. Al centro dei tre laboratori del sabato ci sono la riservatezza online, le relazioni e il benessere nell’uso della tecnologia.",
+      sede("G","10:30–12:30","0926 1010 1107","Oratorio GO · Viale Giustetti, 12")),
+    corso("generazioni","Genitori e figli, ma anche nonni, nonne, zie e zii","0–6 anni","Bambini","cuore",
+      "Mattine al Centro con un adulto di famiglia.",
+      "Per bambini che non frequentano il nido o la scuola dell’infanzia. Ogni mercoledì possono partecipare insieme a un adulto di riferimento, anche un nonno, una nonna, una zia o uno zio.",
+      sede("G","09:00–12:00","0930 1007 1014 1021 1028 1104 1111 1118 1125 1202 1209 1216")),
+    corso("soccorso","Primo soccorso pediatrico","0–6 anni","Genitori","soccorso",
+      "Disostruzione e prevenzione degli incidenti.",
+      "Un appuntamento rivolto a chi si prende cura di bambini fino ai 6 anni. Si affrontano la prevenzione degli incidenti e il tema della disostruzione pediatrica. Ogni sede propone una data.",
+      sede("C","17:00–19:00","0925"),sede("G","17:00–19:00","1016",biblio)),
+    corso("riflessologia","Riflessologia plantare","0–2 anni","Bambini","cuore",
+      "Un percorso per famiglie con bambini piccoli.",
+      "Quattro appuntamenti settimanali al Centro Famiglie per avvicinarsi alla riflessologia plantare. Il percorso è dedicato alle famiglie con bambini dalla nascita ai due anni.",
+      sede("G","10:00–11:00","1008 1015 1022 1029")),
+    corso("danza","Danza terapia per adulti","Adulti","Adulti","musica",
+      "Musica, respiro e movimento guidato.",
+      "Un percorso in cinque tappe per adulti. Gli incontri del venerdì sera uniscono musica, attenzione al respiro e movimento guidato.",
+      sede("G","18:00–19:30","0918 1009 1106 1127 1211",null,"La guida interpreta le date di novembre come 6 e 27 novembre.")),
+    corso("mind","MIND UP","14–17 anni","Ragazzi","dialogo",
+      "Alzare il livello di consapevolezza.",
+      "Un percorso di prevenzione dell’uso di sostanze per adolescenti. Gli incontri del lunedì si spostano fra diversi luoghi di Rivoli e si concludono con una pizzata.",
+      sede("R","16:00–18:00","0928 1012 1026 1116 1214","Sedi diverse a Rivoli","28 settembre e 12 ottobre al Parco Salvemini. 26 ottobre ai Giardini Falcone. 16 novembre alla Cascina Atypica. 14 dicembre pizzata, sede da confermare.")),
+    corso("giochiamo","Giochiamo insieme","0–2 anni","Bambini","musica",
+      "Gioco, corpo e musica nei primi due anni.",
+      "Sette mattine del venerdì per esplorare il gioco, il corpo e la musica con i più piccoli. Nel corso del ciclo è prevista anche la presenza di un’ostetrica.",
+      sede("R","10:30–12:00","1016 1023 1030 1106 1113 1120 1127")),
+    corso("shantala","Massaggio infantile Shantala","0–12 mesi","Bambini","cuore",
+      "Due cicli di incontri per genitori e neonati.",
+      "Un percorso di massaggio infantile Shantala dedicato ai genitori e ai bambini nel primo anno di vita. Ciascun ciclo comprende tre incontri al Centro Famiglie di Rivoli.",
+      sede("R","11:00–12:00","0923 0930 1006 1021 1028 1104",null,"Primo ciclo dal 23 settembre al 6 ottobre. Secondo ciclo dal 21 ottobre al 4 novembre.")),
+    corso("yoga","Yoga mamma","Mamme e future mamme","Genitori","cammino",
+      "Yoga per le mamme, anche in gravidanza.",
+      "Cinque incontri di yoga il lunedì pomeriggio. In caso di necessità sono previste attività per i figli a partire dai 3 anni.",
+      sede("R","17:30–18:30","0928 1005 1012 1019 1026")),
+    corso("danzatricita","Danzatricità®","0–12 mesi","Bambini","musica",
+      "Musica, movimento e gioco nel primo anno.",
+      "Una serie di incontri del giovedì mattina dedicata ai primi dodici mesi di vita. La musica accompagna momenti di gioco e movimento con i più piccoli.",
+      sede("R","10:30–11:30","1001 1008 1015 1022 1029")),
+    corso("algo","Algo che?","Età non indicata","Tutti","arte",
+      "Una lezione-spettacolo di Francesco Giorda.",
+      "Il Teatro Arpino di Collegno ospita Francesco Giorda per un unico appuntamento tra lezione e spettacolo. La guida non indica una fascia d’età o un orario di fine.",
+      sede("C","Dalle 18:00","1008","Teatro Arpino · Via Bussoleno, 50")),
+    corso("massaggio","Massaggio infantile","0–2 anni","Bambini","cuore",
+      "Il massaggio e la relazione con il bambino.",
+      "Un percorso in cinque incontri per esplorare la relazione con il bambino attraverso il massaggio. Si svolge il lunedì a Villarbasse ed è distinto dal percorso Shantala di Rivoli.",
+      sede("V","11:30–12:30","1005 1012 1019 1026 1102"))
+  ];
+})();
