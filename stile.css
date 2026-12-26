@@ -189,3 +189,18 @@ footer .pdf{display:inline-block;padding-block:12px}
 @media(max-width:720px){.controls{gap:4px}header{gap:4px}}
 @media(max-width:390px){#infoBtn .icon{display:none}.brand{font-size:.94rem}.brand img{width:34px}}
 @media(max-width:340px){.brand{font-size:.84rem;max-width:164px}.brand img{width:30px}}
+
+#territorio{width:min(460px,92%);margin:auto;border-radius:22px}
+#territorio .x{position:absolute;top:0;right:0}
+#territorio h2{padding:0;font-size:1.55rem}
+#territorio .marker{color:var(--teal);width:32px;height:32px;margin-bottom:16px}
+#scopriCentro{margin:22px 0 10px;text-align:left;justify-content:space-between}
+#correggi{margin:auto}
+#centroLocale{max-width:970px;margin-top:24px}
+#centroLocale h1{font-size:clamp(1.7rem,4vw,2.7rem);overflow-wrap:anywhere}
+#centroLocale em{max-width:100%}
+#centroLocale .plain{width:fit-content}
+.localTag{display:inline-block;font-size:.88rem;color:var(--teal);margin-bottom:14px}
+.localNote{margin:26px 0 10px;max-width:630px;color:var(--muted)}
+#residenza[aria-invalid=true]{border:2px solid #c0592c}
+[data-tema=scuro] #residenza[aria-invalid=true]{border-color:#ffb383}

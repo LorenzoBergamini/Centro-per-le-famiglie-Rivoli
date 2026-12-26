@@ -10,9 +10,9 @@
   <title>Le attività | Centro per le Famiglie di Rivoli</title>
   <link rel="icon" href="segno.svg" type="image/svg+xml">
   <script src="tema.js"></script>
-  <link rel="stylesheet" href="stile.css?v=3">
+  <link rel="stylesheet" href="stile.css?v=4">
   <script defer src="programma.js"></script>
-  <script defer src="portale.js?v=3"></script>
+  <script defer src="portale.js?v=4"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -35,7 +35,7 @@
     <button id="infoBtn" class="plain"><svg class="icon"><use href="#info"/></svg><span>Come funziona</span><strong>Demo</strong></button>
     </div>
   </header>
-  <main class="wrap">
+  <main class="wrap" id="catalogo">
     <section class="intro">
       <div><h1>Attività per le <em>famiglie</em></h1>
       <p>Scopri gli incontri gratuiti a Rivoli e nei comuni vicini. Nella demo le aperture e le chiusure sono simulate.</p></div>
@@ -52,7 +52,29 @@
       <div id="none" hidden><h2>Nessuna attività trovata</h2><button class="primary" id="reset">Mostra tutte le attività</button></div>
     </section>
   </main>
+  <main class="wrap" id="centroLocale" hidden>
+    <section class="intro">
+      <div>
+        <strong class="localTag">Pagina dimostrativa</strong>
+        <h1 id="centroTitolo" tabindex="-1">Centro per le Famiglie <em id="nomeTerritorio">del tuo territorio</em></h1>
+        <p>Qui potrai trovare le attività, gli orari e i contatti del Centro di riferimento per il tuo comune.</p>
+      </div>
+      <img src="insieme.svg" width="520" height="255" alt="">
+    </section>
+    <p class="localNote">Questa anteprima usa il comune indicato nel modulo. La sede e i servizi disponibili sono da verificare.</p>
+    <a class="plain" href="#catalogo">← Torna alle attività di Rivoli e dintorni</a>
+  </main>
   <footer class="wrap"><b>Centro per le Famiglie · Rivoli</b><p>Versione dimostrativa. Le iscrizioni sono simulate. Posti disponibili e liste d’attesa non sono gestiti.</p><a class="pdf" href="informativa-privacy-demo.pdf" download>Scarica l’informativa sulla privacy (PDF)</a></footer>
   <dialog aria-labelledby="modalTitle" id="modal"><div id="inside"></div></dialog>
+  <dialog id="territorio" aria-labelledby="titoloAvviso" aria-describedby="testoAvviso">
+    <div class="content">
+      <button class="x" id="chiudiAvviso" type="button" aria-label="Chiudi avviso"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      <svg class="icon marker" aria-hidden="true"><use href="#pin"/></svg>
+      <h2 id="titoloAvviso">Comune fuori dal territorio consortile</h2>
+      <p id="testoAvviso">Queste attività sono riservate a chi risiede a <strong>Rivoli, Grugliasco, Collegno, Rosta o Villarbasse</strong>.</p>
+      <a class="primary" id="scopriCentro" href="#centro-locale">Trova il Centro per le Famiglie del tuo comune <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
+      <button class="plain" type="button" id="correggi">Correggi il comune</button>
+    </div>
+  </dialog>
 </body>
 </html>

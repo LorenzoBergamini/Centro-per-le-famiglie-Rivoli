@@ -141,6 +141,46 @@ function dettaglio(a) {
     ${sedi.map(calendario).join("")}`,azioni,illustrazione(a));
   if($("go"))$("go").onclick=()=>modulo(a);
 }
+// L'area di residenza è indipendente dalle sedi dell'attività scelta.
+const territori=new Set(["rivoli","grugliasco","collegno","rosta","villarbasse"]);
+const ammesso=valore=>territori.has(valore.trim().toLocaleLowerCase("it-IT"));
+const avviso=$("territorio");
+function verificaComune(input) {
+  const comune=input.value.trim();
+  if(!comune || ammesso(comune))return true;
+  input.setAttribute("aria-invalid","true");
+  if(!avviso.open && modal.open)avviso.showModal();
+  return false;
+}
+$("chiudiAvviso").onclick=$("correggi").onclick=()=>avviso.close();
+avviso.onclose=()=>{
+  const input=$("residenza");
+  if(input && modal.open && location.hash!=="#centro-locale"){
+    input.focus();
+    input.select();
+  }
+};
+const titoloPagina=document.title;
+function paginaCentro() {
+  const locale=location.hash==="#centro-locale";
+  const input=$("residenza");
+  if(locale && avviso.open && input) {
+    // Solo testo locale. Nessun campo del modulo finisce nell'URL o nello storage.
+    $("nomeTerritorio").textContent="di "+input.value.trim();
+  } else {
+    $("nomeTerritorio").textContent="del tuo territorio";
+  }
+  if(avviso.open)avviso.close();
+  if(modal.open)modal.close();
+  $("catalogo").hidden=locale;
+  $("centroLocale").hidden=!locale;
+  document.title=locale?"Centro per le Famiglie del tuo territorio | Demo":titoloPagina;
+  if(locale)$("centroTitolo").focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",paginaCentro);
+if(window.location?.hash==="#centro-locale")paginaCentro();
+
 function modulo(a) {
   const sedi=preferite(a);
   if(riepilogo(sedi)==="chiuso")return dettaglio(a);
@@ -154,8 +194,8 @@ function modulo(a) {
       <div class="split"><label>Nome<input required maxlength="60" pattern=".*\\S.*" placeholder="Anna"></label>
       <label>Cognome<input required maxlength="60" pattern=".*\\S.*" placeholder="Esempio"></label></div>
       <label>Email di prova<input type="email" required maxlength="100" placeholder="anna@example.org" spellcheck="false"></label>
-      <label>Telefono di prova (facoltativo)<input type="tel" maxlength="24" placeholder="000 000 0000"></label>
-      <label>Comune di residenza<input required maxlength="80" pattern=".*\\S.*" placeholder="Rivoli"></label>
+      <label>Telefono di prova<input type="tel" required pattern=".*[0-9].*" title="Inserisci un numero di telefono" maxlength="24" placeholder="000 000 0000"></label>
+      <label>Comune di residenza<input id="residenza" required maxlength="80" pattern=".*\\S.*" placeholder="Nome del comune"></label>
       <div class="agree">
         <input type="checkbox" id="privacy" required aria-labelledby="privacyText">
         <span id="privacyText"><label for="privacy">Ho preso visione dell’</label><a class="pdf" href="informativa-privacy-demo.pdf" download>informativa sulla privacy (PDF)</a>.</span>
@@ -169,8 +209,15 @@ function modulo(a) {
   };
   field.onchange=aggiorna;
   aggiorna();
+  const residenza=$("residenza");
+  residenza.oninput=()=>residenza.removeAttribute("aria-invalid");
+  residenza.onchange=()=>verificaComune(residenza);
+  residenza.onkeydown=e=>{
+    if(e.key==="Enter"&&!e.isComposing&&!verificaComune(residenza))e.preventDefault();
+  };
   $("signup").onsubmit=e=>{
     e.preventDefault();
+    if(!verificaComune(residenza)||!residenza.value.trim())return;
     const s=sedi[field.value];
     if(!s||stato(s)==="chiuso")return dettaglio(a);
     e.target.reset();
