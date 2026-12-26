@@ -14,10 +14,17 @@ function scadenza(s) {
   d.setUTCDate(d.getUTCDate()-1);
   return d.toISOString().slice(0,10);
 }
+// Per ripristinare le scadenze del calendario, impostare simulazione a false.
+const simulazione=true;
+const aperteDemo=new Set(["consulenza","cammino","studio","curiosi","creativita","pet","soccorso","danza","mind","giochiamo","massaggio"]);
+const statiDemo=new Map(programma.flatMap(a=>a.sedi.map(s=>[s,aperteDemo.has(a.id)?"aperto":"chiuso"])));
 // La chiusura scatta a mezzanotte italiana del giorno dell'ultimo incontro.
-function stato(s,oggi=giorno()) {
+function statoCalendario(s,oggi=giorno()) {
   const limite=scadenza(s);
   return limite===null ? "incerto" : oggi<=limite ? "aperto" : "chiuso";
+}
+function stato(s,oggi=giorno()) {
+  return simulazione ? statiDemo.get(s) : statoCalendario(s,oggi);
 }
 function riepilogo(sedi,oggi=giorno()) {
   const stati=sedi.map(s=>stato(s,oggi));
@@ -34,11 +41,12 @@ const modal=$("modal"),inside=$("inside"),town=$("town"),query=$("q");
 let filtro="Tutte", corrente=null, ultimoGiorno=giorno();
 const comuni = [...new Set(programma.flatMap(a=>a.sedi.map(s=>s.comune)))].sort();
 for(const comune of comuni) town.add(new Option(comune,comune));
-const filtri=["Tutte","Iscrizioni aperte","Bambini","Ragazzi","Genitori","Adulti"];
-$("filters").innerHTML=filtri.map(f=>'<button type="button" aria-pressed="'+(f===filtro)+'">'+f+'</button>').join("");
+const filtri=["Tutte","Iscrizioni aperte","Iscrizioni chiuse","Bambini","Ragazzi","Genitori","Adulti"];
+$("filters").innerHTML=filtri.map(f=>'<button type="button" aria-label="'+f+'" aria-pressed="'+(f===filtro)+'">'+f.replace("Iscrizioni ",'<span>Iscrizioni </span>')+'</button>').join("");
 $("filters").onclick=e=>{
-  if(e.target.tagName!=="BUTTON")return;
-  filtro=e.target.textContent;
+  const b=e.target.closest("button");
+  if(!b)return;
+  filtro=b.textContent;
   mostra();
 };
 function mostra() {
@@ -48,7 +56,7 @@ function mostra() {
     const sedi=a.sedi.filter(s=>!town.value||s.comune===town.value);
     if(!sedi.length)continue;
     const esito=riepilogo(sedi);
-    if(filtro==="Iscrizioni aperte"?esito!=="aperto":filtro!=="Tutte"&&filtro!==a.gruppo)continue;
+    if(filtro!=="Tutte" && filtro!==statoBreve[esito] && filtro!==a.gruppo)continue;
     const testo=leggibile([a.titolo,a.eta,a.intro,a.testo,a.gruppo,...sedi.flatMap(s=>[s.comune,s.luogo,s.nota])].join(" "));
     if(!parole.every(p=>testo.includes(p)))continue;
     risultati.push({a,sedi,esito});
@@ -99,11 +107,12 @@ const demo="Questa è una simulazione. Usa soltanto dati inventati. Il modulo no
 $("infoBtn").onclick=()=>{
   pannello("Come funziona",`<p class="notice">${demo} I posti disponibili e le liste d’attesa non sono gestiti.</p>
     <h3>Scegli un’attività</h3><p>Puoi cercare per parola, comune o destinatari. Le età si riferiscono ai bambini o ai ragazzi anche per le attività dedicate ai genitori.</p>
-    <h3>Controlla il calendario</h3><p>È possibile iscriversi anche a percorso iniziato, fino al giorno prima dell’ultimo incontro nella sede scelta. Gli orari seguono il fuso italiano.</p>
-    <p>Se manca la data finale puoi provare il modulo, ma devi verificare le date con il Centro. Gli incontri in calendario vanno da settembre 2026 a febbraio 2027.</p>
+    <h3>Calendario e iscrizioni</h3><p>Le date sono quelle della guida del Centro. Per la prova, 11 attività hanno le iscrizioni aperte e 11 chiuse, indipendentemente dal calendario.</p>
+    <p>Per le iscrizioni reali è previsto l’accesso anche a percorso iniziato, fino al giorno prima dell’ultimo incontro nella sede scelta.</p>
     <h3>Contatti del Centro</h3><p>011 9501470<br>centrofamiglie@ovestsolidale.to.it</p>`);
 };
 function termine(s) {
+  if(simulazione)return statoBreve[stato(s)]+" · Demo";
   const limite=scadenza(s);
   if(!limite)return "Data finale non indicata. Verifica con il Centro.";
   const articolo=/^(1|8|11) /.test(data(limite))?"l’":"il ";
@@ -125,7 +134,7 @@ function dettaglio(a) {
   corrente={a,view:"scheda"};
   const sedi=preferite(a);
   const statoAttuale=riepilogo(sedi);
-  const azioni=statoAttuale==="chiuso"?'<b>Iscrizioni chiuse per tutte le sedi</b>':
+  const azioni=statoAttuale==="chiuso"?'<b>Iscrizioni chiuse · Demo</b>':
     '<span>'+(statoAttuale==="aperto"?"Partecipazione gratuita":"Solo prova · Date da verificare")+'</span><button class="primary" id="go">Iscriviti '+icona("next")+'</button>';
   pannello(a.titolo,`<b class="target">${a.eta} · Attività gratuita</b><p>${a.testo}</p>
     <h3>${sedi.length>1?"Sedi e calendario":"Sede e calendario"}</h3>
@@ -147,7 +156,10 @@ function modulo(a) {
       <label>Email di prova<input type="email" required maxlength="100" placeholder="anna@example.org" spellcheck="false"></label>
       <label>Telefono di prova (facoltativo)<input type="tel" maxlength="24" placeholder="000 000 0000"></label>
       <label>Comune di residenza<input required maxlength="80" pattern=".*\\S.*" placeholder="Rivoli"></label>
-      <label class="agree"><input type="checkbox" required>Ho inserito solo dati inventati.</label>
+      <div class="agree">
+        <input type="checkbox" id="privacy" required aria-labelledby="privacyText">
+        <span id="privacyText"><label for="privacy">Ho preso visione dell’</label><a class="pdf" href="informativa-privacy-demo.pdf" download>informativa sulla privacy (PDF)</a>.</span>
+      </div>
     </form>`,'<button id="back" class="plain">Indietro</button><button type="submit" form="signup" class="primary">Simula iscrizione</button>');
   $("back").onclick=()=>dettaglio(a);
   const field=$("place");
@@ -169,7 +181,7 @@ function modulo(a) {
   };
 }
 function aggiornaGiorno() {
-  if(giorno()===ultimoGiorno)return;
+  if(simulazione||giorno()===ultimoGiorno)return;
   ultimoGiorno=giorno();
   mostra();
   if(corrente&&modal.open)dettaglio(corrente.a);

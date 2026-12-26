@@ -9,9 +9,10 @@
   <meta name="theme-color" content="#fffdf7">
   <title>Le attività | Centro per le Famiglie di Rivoli</title>
   <link rel="icon" href="segno.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stile.css?v=2">
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="stile.css?v=3">
   <script defer src="programma.js"></script>
-  <script defer src="portale.js?v=2"></script>
+  <script defer src="portale.js?v=3"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -26,12 +27,18 @@
   </svg>
   <header class="wrap">
     <a class="brand" href="./"><img src="segno.svg" alt="" width="50" height="50"><span>Centro per le Famiglie<small>Rivoli</small></span></a>
+    <div class="controls">
+    <button type="button" id="theme" role="switch" aria-label="Modalità scura" aria-checked="false">
+      <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.2A9.1 9.1 0 0 1 9.8 3.3 9 9 0 1 0 20.7 14.2Z"/></svg>
+      <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
     <button id="infoBtn" class="plain"><svg class="icon"><use href="#info"/></svg><span>Come funziona</span><strong>Demo</strong></button>
+    </div>
   </header>
   <main class="wrap">
     <section class="intro">
       <div><h1>Attività per le <em>famiglie</em></h1>
-      <p>Scopri gli incontri gratuiti a Rivoli e nei comuni vicini. Puoi unirti anche a percorso iniziato.</p></div>
+      <p>Scopri gli incontri gratuiti a Rivoli e nei comuni vicini. Nella demo le aperture e le chiusure sono simulate.</p></div>
       <img src="insieme.svg" width="520" height="255" alt="">
     </section>
     <section aria-label="Catalogo delle attività">
@@ -45,7 +52,7 @@
       <div id="none" hidden><h2>Nessuna attività trovata</h2><button class="primary" id="reset">Mostra tutte le attività</button></div>
     </section>
   </main>
-  <footer class="wrap"><b>Centro per le Famiglie · Rivoli</b><p>Versione dimostrativa. Le iscrizioni sono simulate. Posti disponibili e liste d’attesa non sono gestiti.</p></footer>
+  <footer class="wrap"><b>Centro per le Famiglie · Rivoli</b><p>Versione dimostrativa. Le iscrizioni sono simulate. Posti disponibili e liste d’attesa non sono gestiti.</p><a class="pdf" href="informativa-privacy-demo.pdf" download>Scarica l’informativa sulla privacy (PDF)</a></footer>
   <dialog aria-labelledby="modalTitle" id="modal"><div id="inside"></div></dialog>
 </body>
 </html>
