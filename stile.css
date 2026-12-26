@@ -129,8 +129,8 @@ h4{font-size:1.15rem;margin-bottom:11px}
   .tools .icon{left:10px;width:18px}
   .tools .chev{left:auto;right:7px;width:15px}
   .meta{gap:8px;margin-bottom:12px}
-  #filters{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:5px 3px;scrollbar-width:thin}
-  #filters button{white-space:nowrap;padding:8px 14px;min-height:42px}
+  #filters{width:100%;gap:7px;padding:4px 0}
+  #filters button{flex:1 0 auto;white-space:nowrap;padding:8px 11px;font-size:.88rem;min-height:44px}
   #count{font-size:.88rem}
   .art{height:115px}
   .body{padding:17px}
@@ -147,6 +147,6 @@ h4{font-size:1.15rem;margin-bottom:11px}
   h2{font-size:1.62rem}
 }
 @media(max-width:620px){#cards{grid-template-columns:1fr}}
-@media(max-width:425px){.tools{grid-template-columns:1fr}.tools input,.tools select{padding-left:42px}.tools .icon{left:14px}.tools .chev{left:auto;right:14px}}
-@media(max-width:365px){.brand{font-size:.88rem}.actions{padding-inline:12px}.primary{padding-inline:13px}.split{display:block}.intro div{padding-inline:15px}.intro h1{font-size:1.47rem}}
+@media(max-width:530px){.tools{grid-template-columns:1fr}.tools input,.tools select{padding-left:42px}.tools .icon{left:14px}.tools .chev{left:auto;right:14px}}
+@media(max-width:365px){#filters button{padding-inline:7px;font-size:.81rem}.brand{font-size:.88rem}.actions{padding-inline:12px}.primary{padding-inline:13px}.split{display:block}.intro div{padding-inline:15px}.intro h1{font-size:1.47rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

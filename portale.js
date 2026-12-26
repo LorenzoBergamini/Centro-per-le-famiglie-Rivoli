@@ -60,7 +60,7 @@ function mostra() {
   $("none").hidden=!!risultati.length;
   $("cards").innerHTML=risultati.map(({a,sedi,esito})=>{
     const date=sedi.flatMap(s=>s.date).sort();
-    const quando=date.length ? (date.length>1?"Fino al ":"")+data(date.at(-1),true)
+    const quando=date.length ? (date.length>1?"Ultimo incontro · ":"")+data(date.at(-1),true)
       :a.id==="studio"?"Incontri mensili":"Ogni settimana";
     return `<button type="button" class="card" data-id="${a.id}" aria-haspopup="dialog">
       ${illustrazione(a)}
@@ -106,7 +106,8 @@ $("infoBtn").onclick=()=>{
 function termine(s) {
   const limite=scadenza(s);
   if(!limite)return "Data finale non indicata. Verifica con il Centro.";
-  return stato(s)==="chiuso"?"Iscrizioni chiuse il "+data(limite):"Iscriviti entro il "+data(limite);
+  const articolo=/^(1|8|11) /.test(data(limite))?"l’":"il ";
+  return (stato(s)==="chiuso"?"Iscrizioni chiuse ":"Iscriviti entro ")+articolo+data(limite);
 }
 function calendario(s) {
   const giorni=s.date.map(d=>'<li><time datetime="'+d+'">'+data(d,true)+'</time></li>').join("");
